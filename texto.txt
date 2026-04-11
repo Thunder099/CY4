@@ -1,0 +1,131 @@
+CREATE DATABASE escola;
+USE escola;
+
+CREATE TABLE curso(
+	id INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(50),
+  	cargaH DECIMAL(5,2) /*Alterado*/
+);
+
+CREATE TABLE professor(
+	id INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(200),
+    formacao VARCHAR(50),
+    cargaH DECIMAL(5,2), /*Alterado*/
+    h_aula DECIMAL(3,2)
+);
+
+CREATE TABLE aluno(
+	ra INT PRIMARY KEY,
+    nome VARCHAR(200),
+    idade INT,
+  	cursoID INT,
+  	telefone VARCHAR(13),
+  	endereco VARCHAR(255),
+  	cpf VARCHAR(11),
+  
+  	FOREIGN KEY (cursoID) REFERENCES curso(id)
+);
+
+CREATE TABLE modulo(
+	id INT PRIMARY KEY AUTO_INCREMENT,
+  	nome VARCHAR(50),
+  	cargaH DECIMAL(5,2), /*Alterado*/
+  	cursoID INT,
+  	professorID INT,
+  
+  	FOREIGN KEY (cursoID) REFERENCES curso(id),
+  	FOREIGN KEY (professorID) REFERENCES professor(id)
+);
+
+CREATE TABLE nota(
+	id INT PRIMARY KEY AUTO_INCREMENT,
+  	moduloID INT,
+  	professorID INT,
+  	alunoID INT,
+  	valor DECIMAL(4,2), /*Alterado*/
+  	data_avaliacao DATE,
+  
+  	FOREIGN KEY (moduloID) REFERENCES modulo(id),
+  	FOREIGN KEY (professorID) REFERENCES professor(id),
+  	FOREIGN KEY (alunoID) REFERENCES aluno(ra)
+);
+
+-- =============================================================== INSERT INTO
+
+-- INSERTS NA TABELA curso=================================
+INSERT INTO curso (nome, cargaH) VALUES 
+('Informática Básica', 40.00),
+('aula de sapato', 10.00),
+('aula de aura do picollo', 2.00),
+('auradynamics', 33.00),
+('como hacker bicicletas', 69.00),
+('estudo de mapas com zoro', 22.00),
+('kogama', 68.00),
+('matematica', 50.00);
+
+SELECT * FROM curso;
+
+-- INSERTS NA TABELA professor==========================
+
+INSERT INTO professor (nome, formacao, cargaH, h_aula) VALUES
+('deberson', 'dobrador de ar', 1.00, 5.00),
+('cavalo', 'andar em duas pernas', 6.00, 5.00),
+('lesma', 'pilotagem de f1', 5.00, 3.00),
+('palhaço', 'palhaçagem', 5.00, 9.00),
+('renan', 'é o renan nao tem como', 8.00, 7.00),
+('jao', 'taxiamento de elefantes', 9.00, 2.00),
+('MOUSEzes', 'guia de cursores', 1.00, 3.01)
+;
+
+select * from professor;
+
+
+-- INSERTS NA TABELA aluno==============================
+insert into aluno (ra, nome, idade, cursoID, telefone, endereco, cpf) values
+(1, 'paulo dubstep', 12, 1, '11098765432', 'esquina ali do lado', '12345678910');
+
+insert into aluno (ra, nome, idade, cursoID, telefone, endereco, cpf) values
+(2, 'barbie', 50, 2, '1120934632538', 'barzinho do jao', '1236547890'),
+(3, 'johnny depp', 13, 3, '112345678890', 'debaixo da ponte', '0987654321'),
+(4, 'hominho', 99, 4, '11234567890', 'um helicoptero', '12345678901'),
+(5, 'thundere', 1, 5, '11234567890', 'maionese', '12345678901');
+
+insert into aluno (ra, nome, idade, cursoID, telefone, endereco, cpf) values
+(6, 'cachorro', 78, 6, '11098765432', 'churras', '12345678910'),
+(7, 'deimos', 45, 7, '11098765432', 'olimpo', '12345678910'),
+(8, 'kratos', 23, 8, '11098765432', 'ceu', '12345678910');
+
+select * from aluno;
+
+-- INSERTS NA TABELA modulo=============================
+insert into modulo (nome, cargaH, cursoID, professorID)
+values ('logica de programamentação', 10.00, 1, 1);
+
+
+
+-- INSERTS NA TABELA nota===============================
+INSERT INTO nota (moduloID, professorID, alunoID, valor, data_avaliacao)
+values (1,1,1,8.50, '2026-03-01');
+
+-- ======================================================= update
+-- atualizar o nome de um curso
+
+update curso
+set nome = 'informatica acavaadawd'
+where id = 1;
+
+select * from curso;
+
+-- ====================================================== delete
+-- Deletar um curso especifico
+-- delete from curso
+-- where ra = 1;
+
+select * from curso;
+SELECT * FROM professor;
+select * from aluno;
+select * from modulo;
+select * from nota;
+
+insert into curso () values
