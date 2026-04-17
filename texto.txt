@@ -75,23 +75,19 @@ INSERT INTO professor (nome, formacao, cargaH, h_aula) VALUES
 ('palhaço', 'palhaçagem', 5.00, 9.00),
 ('renan', 'é o renan nao tem como', 8.00, 7.00),
 ('jao', 'taxiamento de elefantes', 9.00, 2.00),
-('MOUSEzes', 'guia de cursores', 1.00, 3.01)
-;
+('MOUSEzes', 'guia de cursores', 1.00, 3.01),
+('gigachad', 'levantamento de planeta', 10.00, 10.00);
 
 select * from professor;
 
 
 -- INSERTS NA TABELA aluno==============================
 insert into aluno (ra, nome, idade, cursoID, telefone, endereco, cpf) values
-(1, 'paulo dubstep', 12, 1, '11098765432', 'esquina ali do lado', '12345678910');
-
-insert into aluno (ra, nome, idade, cursoID, telefone, endereco, cpf) values
+(1, 'paulo dubstep', 12, 1, '11098765432', 'esquina ali do lado', '12345678910'),
 (2, 'barbie', 50, 2, '1120934632538', 'barzinho do jao', '1236547890'),
 (3, 'johnny depp', 13, 3, '112345678890', 'debaixo da ponte', '0987654321'),
 (4, 'hominho', 99, 4, '11234567890', 'um helicoptero', '12345678901'),
-(5, 'thundere', 1, 5, '11234567890', 'maionese', '12345678901');
-
-insert into aluno (ra, nome, idade, cursoID, telefone, endereco, cpf) values
+(5, 'thundere', 1, 5, '11234567890', 'maionese', '12345678901'),
 (6, 'cachorro', 78, 6, '11098765432', 'churras', '12345678910'),
 (7, 'deimos', 45, 7, '11098765432', 'olimpo', '12345678910'),
 (8, 'kratos', 23, 8, '11098765432', 'ceu', '12345678910');
@@ -99,14 +95,28 @@ insert into aluno (ra, nome, idade, cursoID, telefone, endereco, cpf) values
 select * from aluno;
 
 -- INSERTS NA TABELA modulo=============================
-insert into modulo (nome, cargaH, cursoID, professorID)
-values ('logica de programamentação', 10.00, 1, 1);
+insert into modulo (nome, cargaH, cursoID, professorID) VALUES
+('logica reversa', 10.00, 1, 1),
+('programação em redstone', 12.00, 2, 2),
+('como enxergar mais forte', 15.00, 3, 3),
+('ativação de cheats an SA', 20.00, 4, 4),
+('piloto de helicoptero', 18.00, 5, 5),
+('redes', 14.00, 6, 6),
+('domar animais', 25.00, 7, 7),
+('beatbox gago', 30.00, 8, 8);
 
 
 
 -- INSERTS NA TABELA nota===============================
-INSERT INTO nota (moduloID, professorID, alunoID, valor, data_avaliacao)
-values (1,1,1,8.50, '2026-03-01');
+INSERT INTO nota (moduloID, professorID, alunoID, valor, data_avaliacao) VALUES
+(1,1,1,7.01,'2026-03-01'),
+(2,2,2,7.50,'2026-03-02'),
+(3,3,3,9.00,'2026-03-03'),
+(4,4,4,6.75,'2026-03-04'),
+(5,5,5,8.00,'2026-03-05'),
+(6,6,6,7.25,'2026-03-06'),
+(7,7,7,9.50,'2026-03-07'),
+(8,8,8,10.00,'2026-03-08');
 
 -- ======================================================= update
 -- atualizar o nome de um curso
@@ -127,5 +137,3 @@ SELECT * FROM professor;
 select * from aluno;
 select * from modulo;
 select * from nota;
-
-insert into curso () values
