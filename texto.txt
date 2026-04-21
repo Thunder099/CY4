@@ -76,7 +76,7 @@ INSERT INTO professor (nome, formacao, cargaH, h_aula) VALUES
 ('renan', 'é o renan nao tem como', 8.00, 7.00),
 ('jao', 'taxiamento de elefantes', 9.00, 2.00),
 ('MOUSEzes', 'guia de cursores', 1.00, 3.01),
-('gigachad', 'levantamento de planeta', 10.00, 10.00);
+('gigachad', 'levantamento de planeta', 10.00, 4.00);
 
 select * from professor;
 
@@ -96,27 +96,27 @@ select * from aluno;
 
 -- INSERTS NA TABELA modulo=============================
 insert into modulo (nome, cargaH, cursoID, professorID) VALUES
-('logica reversa', 10.00, 1, 1),
-('programação em redstone', 12.00, 2, 2),
-('como enxergar mais forte', 15.00, 3, 3),
-('ativação de cheats an SA', 20.00, 4, 4),
-('piloto de helicoptero', 18.00, 5, 5),
-('redes', 14.00, 6, 6),
-('domar animais', 25.00, 7, 7),
-('beatbox gago', 30.00, 8, 8);
+('logica reversa', 10.00, 1, 9),
+('programação em redstone', 12.00, 2, 10),
+('como enxergar mais forte', 15.00, 3, 11),
+('ativação de cheats an SA', 20.00, 4, 12),
+('piloto de helicoptero', 18.00, 5, 13),
+('redes', 14.00, 6, 14),
+('domar animais', 25.00, 7, 15),
+('beatbox gago', 30.00, 8, 16);
 
 
 
 -- INSERTS NA TABELA nota===============================
 INSERT INTO nota (moduloID, professorID, alunoID, valor, data_avaliacao) VALUES
-(1,1,1,7.01,'2026-03-01'),
-(2,2,2,7.50,'2026-03-02'),
-(3,3,3,9.00,'2026-03-03'),
-(4,4,4,6.75,'2026-03-04'),
-(5,5,5,8.00,'2026-03-05'),
-(6,6,6,7.25,'2026-03-06'),
-(7,7,7,9.50,'2026-03-07'),
-(8,8,8,10.00,'2026-03-08');
+(9,9,1,7.01,'2026-03-01'),
+(10,10,2,7.50,'2026-03-02'),
+(11,11,3,9.00,'2026-03-03'),
+(12,12,4,6.75,'2026-03-04'),
+(13,13,5,8.00,'2026-03-05'),
+(14,14,6,7.25,'2026-03-06'),
+(15,15,7,9.50,'2026-03-07'),
+(16,16,8,10.00,'2026-03-08');
 
 -- ======================================================= update
 -- atualizar o nome de um curso
@@ -127,7 +127,7 @@ where id = 1;
 
 select * from curso;
 
--- ====================================================== delete
+-- ===========================================================
 -- Deletar um curso especifico
 -- delete from curso
 -- where ra = 1;
@@ -137,3 +137,34 @@ SELECT * FROM professor;
 select * from aluno;
 select * from modulo;
 select * from nota;
+
+-- ================= atualizar dados existentes ===============
+
+-- cursos atualizados
+UPDATE curso SET nome = "Tryhard de informatica" where id = 1;
+UPDATE curso SET nome = "sapateamento" where id = 2;
+
+-- formaçao de um professor
+UPDATE professor SET formacao = "voar" where id = 9;
+-- carga horaria de outro professor
+UPDATE professor SET cargaH = "9.99" where id = 10;
+
+-- endereço de um aluno
+UPDATE aluno set endereco = "aqui mesmo" where ra = 1;
+-- telefone de outro aluno
+UPDATE aluno set telefone = "9999999999" where ra = 2;
+
+-- nome de um modulo
+UPDATE modulo set nome = "asreveR acigóL" where id = 9;
+-- carga horaria em outro
+UPDATE modulo set cargaH = "99.99" where id = 10;
+
+-- nota de dois alunos diferentes
+UPDATE nota set valor = "99.99" where id = 17;
+UPDATE nota set valor = "00.01" where id = 18;
+
+-- ======================================= DELETAR UM ALUNO DO REGISTRO
+
+-- aluno obliterado com sucesso
+DELETE FROM nota where alunoID = 8;
+DELETE FROM aluno where ra = 8;
